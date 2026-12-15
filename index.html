@@ -1570,6 +1570,50 @@
         display: none;
       }
     }
+
+    .hero-portrait {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      margin-left: auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 107, 120, 0.28);
+      background:
+        radial-gradient(circle at 65% 25%, rgba(255, 107, 120, 0.22), transparent 60%),
+        var(--surface);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .hero-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, transparent 55%, rgba(12, 8, 9, 0.85) 100%),
+        linear-gradient(90deg, rgba(12, 8, 9, 0.35), transparent 35%);
+    }
+
+    .portrait-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--red-2);
+    }
   </style>
 </head>
 
@@ -1704,8 +1748,11 @@
               class="btn btn-secondary">Connect with me</a>
           </div>
         </div>
-
-        <div class="hero-art">
+        <div class="hero-portrait">
+          <img src="/portrait.jpg" alt="Sandro Jhuliano Cagara" loading="eager">
+          <span class="portrait-tag">$ A FULL STACK DEVELOPER · BUILDING WHAT'S NEXT</span>
+        </div>
+        <!-- <div class="hero-art">
           <div class="orbit orbit-one">
             <span class="orbit-dot dot-one"></span>
             <span class="orbit-dot dot-two"></span>
@@ -1719,7 +1766,7 @@
 
           <div class="art-label label-top">$ A FULL STACK DEVELOPER</div>
           <div class="art-label label-bottom">BUILDING WHAT'S NEXT</div>
-        </div>
+        </div> -->
 
       </div>
     </section>
