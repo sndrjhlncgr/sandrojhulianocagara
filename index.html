@@ -1374,7 +1374,7 @@
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">Explore my work <span>↗</span></a>
-            <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener"
+            <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener noreferrer"
               class="btn btn-secondary">Connect with me</a>
           </div>
         </div>
@@ -2203,14 +2203,22 @@
       });
     });
 
-    document.getElementById("inquiryForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = new FormData(e.target);
-      const subject = encodeURIComponent(`[Portfolio Inquiry] ${data.get("scope")} — ${data.get("name")}`);
-      const body = encodeURIComponent(
-        `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nProject Type: ${data.get("scope")}\n\nDetails:\n${data.get("message")}`
-      );
-      window.open(`https://mail.google.com/mail/?view=cm&to=sandrojhulianocagara@gmail.com&su=${subject}&body=${body}`, "_blank", "noopener");
+    document.getElementById("inquiryForm")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const senderName = String(formData.get("name") || "").trim();
+      const senderEmail = String(formData.get("email") || "").trim();
+      const projectScope = String(formData.get("scope") || "General Inquiry").trim();
+      const projectDetails = String(formData.get("message") || "").trim();
+
+      const mailParams = new URLSearchParams({
+        view: "cm",
+        to: "sandrojhulianocagara@gmail.com",
+        su: `[Portfolio Inquiry] ${projectScope} — ${senderName}`,
+        body: `Name: ${senderName}\nEmail: ${senderEmail}\nProject Type: ${projectScope}\n\nDetails:\n${projectDetails}`
+      });
+
+      window.open(`https://mail.google.com/mail/?${mailParams.toString()}`, "_blank", "noopener,noreferrer");
     });
   </script>
 
