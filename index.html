@@ -1614,10 +1614,101 @@
       letter-spacing: 0.08em;
       color: var(--red-2);
     }
+    /* CUSTOM CYBER-ARROW CURSOR (DESKTOP FINE POINTER ONLY) */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-custom-cursor,
+      html.has-custom-cursor * {
+        cursor: none !important;
+      }
+
+      .cyber-arrow-trail,
+      .cyber-arrow-main {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 200;
+        will-change: transform;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+      }
+
+      .cyber-arrow-main {
+        width: 28px;
+        height: 28px;
+        transform-origin: 4px 3px;
+        filter:
+          drop-shadow(0 0 6px rgba(255, 107, 120, 0.72))
+          drop-shadow(0 0 14px rgba(217, 58, 76, 0.35));
+        transition:
+          transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.2s ease,
+          opacity 0.22s ease;
+      }
+
+      .cyber-arrow-trail {
+        width: 28px;
+        height: 28px;
+        transform-origin: 4px 3px;
+        opacity: 0;
+        filter: drop-shadow(0 0 8px rgba(255, 143, 138, 0.35));
+      }
+
+      .cyber-arrow-main svg,
+      .cyber-arrow-trail svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+
+      .cyber-arrow-main.is-hover {
+        filter:
+          drop-shadow(0 0 9px rgba(255, 143, 138, 0.9))
+          drop-shadow(0 0 18px rgba(255, 107, 120, 0.55));
+      }
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .cyber-arrow-trail,
+      .cyber-arrow-main {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <div class="cyber-arrow-trail" id="cyberArrowTrail" aria-hidden="true">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 3 L23 14.5 L13.5 16.5 L9.5 25 Z"
+        fill="rgba(255, 107, 120, 0.12)" stroke="rgba(255, 143, 138, 0.45)" stroke-width="1.2" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <div class="cyber-arrow-main" id="cyberArrowMain" aria-hidden="true">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cyberArrowArmor" x1="4" y1="3" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2a1519" />
+          <stop offset="55%" stop-color="#151011" />
+          <stop offset="100%" stop-color="#0c0809" />
+        </linearGradient>
+      </defs>
+
+      <!-- Armored Cyber Arrow Body -->
+      <path d="M4 3 L23.5 14.5 L13.5 16.5 L9.5 25.5 Z"
+        fill="url(#cyberArrowArmor)" stroke="#ff6b78" stroke-width="1.45" stroke-linejoin="round" />
+
+      <!-- Visor / Circuit Trace Accent Matching the Bug -->
+      <line x1="7.5" y1="7.5" x2="17" y2="13.5" stroke="#ff8f8a" stroke-width="1.15" stroke-linecap="round" />
+      <path d="M8.5 11.5 L11.5 15.5 L10 19.5" stroke="#ff6b78" stroke-width="1" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Glowing Tip & Core Node -->
+      <circle cx="4" cy="3" r="1.4" fill="#ff8f8a" />
+      <circle cx="11.5" cy="15.5" r="1.3" fill="#ff6b78" />
+    </svg>
+  </div>
   <div class="cyber-bug" id="cyberBug" aria-hidden="true">
     <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -2737,6 +2828,79 @@
     });
 
 
+
+    (() => {
+      const canUseCustomCursor =
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const arrowMain = document.getElementById("cyberArrowMain");
+      const arrowTrail = document.getElementById("cyberArrowTrail");
+
+      if (!canUseCustomCursor || !arrowMain || !arrowTrail) return;
+
+      document.documentElement.classList.add("has-custom-cursor");
+
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let trailX = mouseX;
+      let trailY = mouseY;
+      let isVisible = false;
+      let isHover = false;
+      let isPressed = false;
+
+      const interactiveSelector = "a, button, input, textarea, select, [role='button'], .service-card, .project-card";
+
+      function getArrowScale() {
+        if (isPressed) return 0.9;
+        if (isHover) return 1.18;
+        return 1;
+      }
+
+      window.addEventListener("mousemove", (event) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        if (!isVisible) {
+          isVisible = true;
+          trailX = mouseX;
+          trailY = mouseY;
+          arrowMain.style.opacity = "1";
+          arrowTrail.style.opacity = "0.75";
+        }
+
+        isHover = Boolean(event.target.closest(interactiveSelector));
+        arrowMain.classList.toggle("is-hover", isHover);
+      }, { passive: true });
+
+      window.addEventListener("mousedown", () => {
+        isPressed = true;
+      }, { passive: true });
+
+      window.addEventListener("mouseup", () => {
+        isPressed = false;
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => {
+        isVisible = false;
+        arrowMain.style.opacity = "0";
+        arrowTrail.style.opacity = "0";
+      });
+
+      function renderCursor() {
+        trailX += (mouseX - trailX) * 0.16;
+        trailY += (mouseY - trailY) * 0.16;
+
+        const scale = getArrowScale();
+        // Offset by (-4, -3) so the SVG's sharp arrow tip aligns exactly with the pointer
+        arrowMain.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 3}px, 0) scale(${scale})`;
+        arrowTrail.style.transform = `translate3d(${trailX - 4}px, ${trailY - 3}px, 0) scale(${scale * 0.96})`;
+
+        requestAnimationFrame(renderCursor);
+      }
+
+      requestAnimationFrame(renderCursor);
+    })();
   </script>
 
 </body>
