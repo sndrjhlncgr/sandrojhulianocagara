@@ -1335,11 +1335,77 @@
         grid-template-columns: 1fr;
       }
     }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 55% at 12% 8%, rgba(217, 58, 76, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 88% 22%, rgba(255, 107, 120, 0.09), transparent 62%),
+        radial-gradient(ellipse 75% 60% at 50% 95%, rgba(120, 28, 42, 0.16), transparent 65%),
+        linear-gradient(180deg, #10090b 0%, #0c0809 50%, #0e080a 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      will-change: transform;
+      animation: ambientDrift 18s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb--one {
+      width: 460px;
+      height: 460px;
+      top: -120px;
+      left: -100px;
+      background: rgba(255, 107, 120, 0.16);
+    }
+
+    .ambient-orb--two {
+      width: 520px;
+      height: 520px;
+      bottom: -160px;
+      right: -120px;
+      background: rgba(217, 58, 76, 0.15);
+      animation-delay: -7s;
+      animation-duration: 22s;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(rgba(255, 107, 120, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 107, 120, 0.12) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 20%, transparent 80%);
+    }
+
+    @keyframes ambientDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate3d(36px, 28px, 0) scale(1.08);
+      }
+    }
   </style>
 </head>
 
 <body>
-
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--one"></span>
+    <span class="ambient-orb ambient-orb--two"></span>
+    <div class="ambient-grid"></div>
+  </div>
   <!-- NAVIGATION -->
   <header class="navbar">
     <div class="container nav-inner">
