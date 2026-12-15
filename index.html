@@ -667,13 +667,65 @@
 
     .skill-box h3 {
       font-size: 13px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
+
+    /* was 10px */
 
     .skill-box p {
       color: var(--muted);
       font-size: 11px;
       line-height: 1.9;
+    }
+
+    .skill-chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chips li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #d9c8cb;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 6px;
+      transition: .25s;
+    }
+
+    .skill-chips li:hover {
+      border-color: rgba(255, 107, 120, .4);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .skill-chips img {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .skill-chips img.invert {
+      filter: invert(1);
+    }
+
+    .skill-chips .badge {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 3px;
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: -.04em;
     }
 
     /* SERVICES */
@@ -1206,14 +1258,14 @@
           </div>
 
           <h1>
-            Sandro Jhuliano<br>
+            Sandro<br>
             <span class="outline">Cagara.</span>
           </h1>
 
           <p class="hero-description">
-            Senior System Analyst II and Full Stack Developer from the Philippines,
-            <strong>crafting beautiful and functional applications</strong>
-            with Laravel, Vue and React — for hospitals, clinics and brands.
+            I turn complicated ideas into <strong>software that ships, scales and stays
+              maintainable</strong>. 7+ years with Laravel, Vue and React for hospitals,
+            clinics and brands.
           </p>
 
           <div class="hero-actions">
@@ -1261,26 +1313,30 @@
             <div class="section-number">01 / ABOUT</div>
             <h2>Curious by nature.<br><span class="red">Built to create.</span></h2>
           </div>
-          <p>A little code, a little design, and a lot of curiosity about how things work.</p>
+          <p>
+            I turn business needs into reliable, user-friendly software, from analysis to deployment.
+          </p>
         </div>
 
         <div class="about-grid reveal">
           <div class="about-copy">
             <p>
-              I'm a <strong>Senior System Analyst II and Full Stack Developer</strong>
-              at the National Center for Mental Health, where I build and maintain
-              hospital information systems used by hospital staff every day.
+              I'm a <strong>Senior Full Stack Developer and System Analyst</strong> with 7+ years
+              of experience. By day I build hospital information systems at the National Center
+              for Mental Health. On the side, I help <strong>businesses and brands</strong> turn
+              ideas into software that ships, scales and stays maintainable.
             </p>
 
             <p>
-              I like taking responsibility for crafting an aesthetic user experience on
-              modern frontend architecture, backed by clean APIs, solid database design
-              and Dockerized, CI/CD-driven deployments.
+              I handle the whole job: understanding your requirements, designing the database and
+              APIs, building a fast and polished interface with Laravel, Vue or React, and
+              deploying it with Docker and CI/CD, so you get a dependable product, not just code.
             </p>
 
             <p>
-              Outside of software, I'm a graphic designer, content creator and gamer —
-              and I take on freelance <strong>web and video production</strong> work.
+              I also offer <strong>graphic design and video production</strong>, from ads and captions
+              to motion graphics, so your brand looks as good as your product works.
+              Have a project in mind? <a href="#contact" class="red">Let's talk.</a>
             </p>
           </div>
 
@@ -1460,35 +1516,137 @@
         <div class="skills-grid reveal">
           <div class="skill-box">
             <h3>Languages</h3>
-            <p>PHP · JavaScript · TypeScript · Python · HTML · CSS · Sass</p>
+            <ul class="skill-chips">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/php/php-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">PHP</li>
+              <li><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/javascript/javascript-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">JavaScript</li>
+              <li><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/typescript/typescript-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">TypeScript</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/python/python-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Python</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/html5/html5-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">HTML</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/css3/css3-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">CSS</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/sass/sass-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Sass</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>Backend</h3>
-            <p>Laravel · CodeIgniter · Node.js · Express</p>
+            <ul class="skill-chips">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/laravel/laravel-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Laravel</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/codeigniter/codeigniter-plain.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">CodeIgniter</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/nodejs/nodejs-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Node.js</li>
+              <li><img class="invert"
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/express/express-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Express</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>Frontend</h3>
-            <p>Vue · Inertia · React · Redux · Next.js · TanStack Query</p>
+            <ul class="skill-chips">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/vuejs/vuejs-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Vue</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/inertiajs/inertiajs-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Inertia</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/react/react-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">React</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/redux/redux-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Redux</li>
+              <li><img class="invert"
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/nextjs/nextjs-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Next.js</li>
+              <li><i class="badge" style="background:#ff4154;color:#fff">TQ</i>TanStack Query</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>UI</h3>
-            <p>Tailwind · Bootstrap 5 · Material UI · Ant Design · jQuery</p>
+            <ul class="skill-chips">
+              <li><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/tailwindcss/tailwindcss-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Tailwind</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/bootstrap/bootstrap-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Bootstrap 5</li>
+              <li><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/materialui/materialui-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Material UI</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/antdesign/antdesign-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Ant Design</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/jquery/jquery-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">jQuery</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>Databases</h3>
-            <p>SQL Server · MySQL · MongoDB</p>
+            <ul class="skill-chips">
+              <li><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">SQL Server</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/mysql/mysql-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">MySQL</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/mongodb/mongodb-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">MongoDB</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>Build</h3>
-            <p>Vite · Webpack · npm</p>
+            <ul class="skill-chips">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/vitejs/vitejs-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Vite</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/webpack/webpack-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Webpack</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/npm/npm-original-wordmark.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">npm</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>DevOps &amp; Tools</h3>
-            <p>Docker · GitLab · Jenkins · Git · Jira · Postman · Linux</p>
+            <ul class="skill-chips">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/docker/docker-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Docker</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/gitlab/gitlab-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">GitLab</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/jenkins/jenkins-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Jenkins</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/git/git-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Git</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/jira/jira-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Jira</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/postman/postman-original.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Postman</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/linux/linux-original.svg" alt=""
+                  width="16" height="16" loading="lazy" onerror="this.remove()">Linux</li>
+            </ul>
           </div>
+
           <div class="skill-box">
             <h3>Creative</h3>
-            <p>Photoshop · Illustrator · After Effects · Premiere · Lightroom · Audition</p>
+            <ul class="skill-chips">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/photoshop/photoshop-plain.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Photoshop</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/illustrator/illustrator-plain.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Illustrator</li>
+              <li><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/aftereffects/aftereffects-plain.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">After Effects</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/premierepro/premierepro-plain.svg"
+                  alt="" width="16" height="16" loading="lazy" onerror="this.remove()">Premiere</li>
+              <li><i class="badge" style="background:#001e36;color:#31a8ff">Lr</i>Lightroom</li>
+              <li><i class="badge" style="background:#00005b;color:#00e4bb">Au</i>Audition</li>
+            </ul>
           </div>
         </div>
 
