@@ -7,7 +7,18 @@
   <title>Sandro Jhuliano Cagara | Full Stack Developer</title>
   <meta name="description"
     content="Sandro Jhuliano Cagara is a Senior System Analyst II and Full Stack Developer from the Philippines, interested in crafting beautiful and functional applications.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sandro Jhuliano Cagara | Full Stack Developer & System Analyst">
+  <meta property="og:description"
+    content="Senior System Analyst II and Full Stack Developer with 7+ years building Laravel, Vue, and React systems for hospitals, clinics, and brands.">
+  <meta property="og:url" content="https://sandrocagara.com">
+  <meta property="og:image" content="https://sandrocagara.com/og-preview.png">
 
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sandro Jhuliano Cagara | Full Stack Developer & System Analyst">
+  <meta name="twitter:description"
+    content="7+ years building Laravel, Vue, and React software that ships, scales, and stays maintainable.">
+  <meta name="twitter:image" content="https://sandrocagara.com/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
@@ -169,7 +180,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1.25fr .75fr;
       align-items: center;
       gap: 50px;
     }
@@ -208,10 +219,11 @@
 
     .hero h1 {
       margin-top: 28px;
-      font-size: clamp(48px, 7.4vw, 100px);
-      line-height: .95;
-      letter-spacing: -.08em;
+      font-size: clamp(36px, 5.5vw, 78px);
+      line-height: 1;
+      letter-spacing: -.06em;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .hero h1 .outline {
@@ -1122,6 +1134,10 @@
     }
 
     @media (max-width: 640px) {
+      .hero h1 {
+        font-size: clamp(32px, 9.2vw, 48px);
+      }
+
       .container {
         width: min(100% - 32px, 1160px);
       }
@@ -1222,6 +1238,95 @@
         scroll-behavior: auto !important;
       }
     }
+
+    .project-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--red-2);
+    }
+
+    .project-metrics span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .project-metrics span::before {
+      content: "→";
+      color: var(--red);
+    }
+
+    .service-scope {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--red);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      transition: border-color .25s;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -1258,8 +1363,7 @@
           </div>
 
           <h1>
-            Sandro<br>
-            <span class="outline">Cagara.</span>
+            Sandro <span class="outline">Cagara.</span>
           </h1>
 
           <p class="hero-description">
@@ -1345,6 +1449,8 @@
             <div class="detail-row"><span>Company</span><span>National Center for Mental Health</span></div>
             <div class="detail-row"><span>Main stack</span><span>Laravel · Vue · Inertia · TypeScript</span></div>
             <div class="detail-row"><span>Also</span><span>Graphic design · Video production</span></div>
+            <div class="detail-row"><span>Duolingo</span><span><a href="https://www.duolingo.com/profile/sandrocagara"
+                  target="_blank" rel="noopener" class="red">@sandrocagara ↗</a></span></div>
             <div class="detail-row"><span>Based in</span><span>Philippines</span></div>
           </div>
         </div>
@@ -1372,6 +1478,11 @@
               <h3>Love, Skin</h3>
               <p>A clinic management platform that brings a clinic's day-to-day operations into one system. Secure OAuth
                 2.0 sign-in and automated deployments keep it safe and releases smooth.</p>
+              <div class="project-metrics">
+                <span>Unified clinic operations</span>
+                <span>OAuth 2.0 authentication</span>
+                <span>Automated CI/CD releases</span>
+              </div>
               <div class="project-tags"><span>Laravel</span><span>React</span><span>TanStack Query</span><span>Material
                   UI</span><span>Redux</span><span>MySQL</span></div>
             </div>
@@ -1388,6 +1499,11 @@
               <h3>Hospital Emergency Link Program (HELP)</h3>
               <p>A hospital information system for the National Center for Mental Health that connects staff and
                 workflows on one platform, replacing manual processes with fast, reliable digital ones.</p>
+              <div class="project-metrics">
+                <span>Multi-department clinical ordering</span>
+                <span>Automated GitLab CI/CD + Docker</span>
+                <span>Role-based access control</span>
+              </div>
               <div class="project-tags">
                 <span>Laravel</span><span>Vue</span><span>Inertia</span><span>TypeScript</span><span>Tailwind</span><span>SQL
                   Server</span><span>Docker</span>
@@ -1406,6 +1522,11 @@
               <h3>Hospital Out Patient EMR (HOPE)</h3>
               <p>An electronic medical records system for outpatient care. Clinicians get quick access to patient
                 information, and less time goes to paperwork.</p>
+              <div class="project-metrics">
+                <span>Streamlined outpatient records</span>
+                <span>Faster clinician chart access</span>
+                <span>Dockerized deployment</span>
+              </div>
               <div class="project-tags"><span>CodeIgniter</span><span>jQuery</span><span>SQL
                   Server</span><span>Bootstrap 5</span><span>Docker</span></div>
             </div>
@@ -1422,6 +1543,11 @@
               <h3>HEAL</h3>
               <p>Another of the hospital information systems I build and maintain for the National Center for Mental
                 Health, giving hospital teams dependable tools for their daily work.</p>
+              <div class="project-metrics">
+                <span>Daily hospital workflow support</span>
+                <span>Multi-stack full-service builds</span>
+                <span>Containerized environments</span>
+              </div>
               <div class="project-tags"><span>Laravel</span><span>Vue</span><span>React</span><span>SQL
                   Server</span><span>Docker</span></div>
             </div>
@@ -1438,6 +1564,11 @@
               <h3>Clinic Companion Mobile App</h3>
               <p>A mobile app that puts the clinic in your customers' pockets: easy sign-in, appointments and updates at
                 their fingertips, powered by a secure API.</p>
+              <div class="project-metrics">
+                <span>Mobile appointment access</span>
+                <span>Secure REST API + OAuth 2.0</span>
+                <span>Real-time clinic updates</span>
+              </div>
               <div class="project-tags"><span>React Native</span><span>Laravel API</span><span>OAuth
                   2.0</span><span>MySQL</span></div>
             </div>
@@ -1454,6 +1585,11 @@
               <h3>Outreach Data Integration API</h3>
               <p>Back-end APIs that move large datasets in and out of email-outreach tools like Mailshake, Hunter.io and
                 ZeroBounce, with Stripe payments for secure online billing.</p>
+              <div class="project-metrics">
+                <span>Bulk dataset sync pipelines</span>
+                <span>Third-party outreach integrations</span>
+                <span>Stripe billing workflows</span>
+              </div>
               <div class="project-tags"><span>Laravel</span><span>PHP</span><span>REST
                   API</span><span>Stripe</span><span>MySQL</span></div>
             </div>
@@ -1470,6 +1606,11 @@
               <h3>Spotify Status</h3>
               <p>A small open-source widget that shows what you're listening to on Spotify, live inside a GitHub README.
               </p>
+              <div class="project-metrics">
+                <span>Live now-playing README widget</span>
+                <span>Serverless Vercel deployment</span>
+                <span>Open-source Python + Flask</span>
+              </div>
               <div class="project-tags"><span>Python</span><span>Flask</span><span>Vercel</span><span>Spotify API</span>
               </div>
             </div>
@@ -1487,6 +1628,11 @@
               <h3>Laravel Native Multi Authentication</h3>
               <p>An open-source Laravel package for multiple user roles, such as subscriber and administrator, with no
                 third-party dependencies.</p>
+              <div class="project-metrics">
+                <span>Zero third-party dependencies</span>
+                <span>Multi-role auth out of the box</span>
+                <span>Open-source Laravel package</span>
+              </div>
               <div class="project-tags"><span>Laravel</span><span>PHP</span></div>
             </div>
             <div class="project-visual" style="--c1:#669bbc;--c2:#003049">
@@ -1667,26 +1813,32 @@
 
         <div class="services-grid reveal">
           <div class="service-card">
+            <span class="service-scope">FIXED SCOPE / MVP</span>
             <h3>Custom Web Applications</h3>
             <p>Laravel, Vue, and Next.js systems, from first sketch to launch.</p>
           </div>
           <div class="service-card">
+            <span class="service-scope">UI / UX</span>
             <h3>Custom Web Design</h3>
             <p>Responsive, fast, pixel-accurate interfaces.</p>
           </div>
           <div class="service-card">
+            <span class="service-scope">SYSTEMS &amp; INTEGRATIONS</span>
             <h3>API &amp; Backend Development</h3>
             <p>REST APIs, auth, queues, and database design.</p>
           </div>
           <div class="service-card">
+            <span class="service-scope">AUDIT &amp; REFACTOR</span>
             <h3>Legacy Modernization</h3>
             <p>Refactoring, upgrades, and performance tuning.</p>
           </div>
           <div class="service-card">
+            <span class="service-scope">INFRASTRUCTURE</span>
             <h3>Deployment &amp; DevOps</h3>
             <p>Dockerized setups, CI/CD, and server configuration.</p>
           </div>
           <div class="service-card">
+            <span class="service-scope">BRAND &amp; MEDIA</span>
             <h3>Video &amp; Motion Production</h3>
             <p>Ads, captions, and animation for your brand.</p>
           </div>
@@ -1952,22 +2104,42 @@
     <!-- CONTACT -->
     <section class="contact" id="contact">
       <div class="container">
-        <div class="contact-box reveal">
+        <div class="contact-box reveal contact-grid">
 
-          <div class="section-number">07 / CONTACT</div>
+          <div>
+            <div class="section-number">07 / CONTACT</div>
+            <h2>Have an idea?<br><span>Let's build it.</span></h2>
+            <p>Open to freelance web and video projects, and to talking shop about software. Get in touch.</p>
 
-          <h2>Have an idea?<br><span>Let's build it.</span></h2>
-
-          <p>Open to freelance web and video projects, and to talking shop about software. Get in touch.</p>
-
-          <div class="contact-actions">
-            <a href="https://mail.google.com/mail/?view=cm&to=sandrojhulianocagara@gmail.com&su=Hello%20Sandro"
-              target="_blank" rel="noopener" class="btn btn-primary">Send an email ↗</a>
-            <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener"
-              class="btn btn-secondary">LinkedIn ↗</a>
-            <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener" class="btn btn-secondary">GitHub
-              ↗</a>
+            <div class="contact-actions">
+              <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener"
+                class="btn btn-secondary">LinkedIn ↗</a>
+              <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener" class="btn btn-secondary">GitHub
+                ↗</a>
+              <a href="https://www.duolingo.com/profile/sandrocagara" target="_blank" rel="noopener"
+                class="btn btn-secondary">Duolingo ↗</a>
+            </div>
           </div>
+
+          <form class="contact-form" id="inquiryForm">
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Your name" required>
+              <input type="email" name="email" placeholder="Your email" required>
+            </div>
+            <select name="scope" required>
+              <option value="" disabled selected>What are we building?</option>
+              <option value="Full-Stack Web App">Full-Stack Web App (Laravel / Vue / React)</option>
+              <option value="API / Backend Architecture">API / Backend Architecture</option>
+              <option value="Legacy System Modernization">Legacy System Modernization</option>
+              <option value="Video / Motion Graphics">Video / Motion Graphics</option>
+              <option value="Other">Other</option>
+            </select>
+            <textarea name="message" placeholder="Tell me briefly about your timeline, goals, or stack..."
+              required></textarea>
+            <button type="submit" class="btn btn-primary" style="border:0;cursor:pointer;align-self:flex-start;">
+              Send inquiry <span>↗</span>
+            </button>
+          </form>
 
         </div>
       </div>
@@ -1985,6 +2157,7 @@
       <div class="footer-links">
         <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.duolingo.com/profile/sandrocagara" target="_blank" rel="noopener">Duolingo</a>
         <a href="https://medium.com/@sandrojhulianocagara" target="_blank" rel="noopener">Medium</a>
         <a href="https://dev.to/sandrocagara" target="_blank" rel="noopener">DEV</a>
         <a href="https://behance.net/sandrocagaraofficial" target="_blank" rel="noopener">Behance</a>
@@ -2028,6 +2201,16 @@
         document.querySelectorAll(".blog-tab").forEach(t => t.setAttribute("aria-selected", t === tab));
         document.querySelectorAll(".blog-panel").forEach(p => p.hidden = p.id !== tab.dataset.panel);
       });
+    });
+
+    document.getElementById("inquiryForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const subject = encodeURIComponent(`[Portfolio Inquiry] ${data.get("scope")} — ${data.get("name")}`);
+      const body = encodeURIComponent(
+        `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nProject Type: ${data.get("scope")}\n\nDetails:\n${data.get("message")}`
+      );
+      window.open(`https://mail.google.com/mail/?view=cm&to=sandrojhulianocagara@gmail.com&su=${subject}&body=${body}`, "_blank", "noopener");
     });
   </script>
 
