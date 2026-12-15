@@ -23,7 +23,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
-
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151011'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='%23f6eff0'%3ESC%3Ctspan fill='%23ff6b78'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0c0809;
@@ -139,6 +140,17 @@
 
     .nav-links a:hover {
       color: var(--red);
+    }
+
+    .nav-links a.active {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .nav-links a.nav-contact.active {
+      background: var(--grad);
+      color: #2a0a10 !important;
+      border-color: transparent;
     }
 
     .nav-contact {
@@ -1172,10 +1184,6 @@
         padding: 125px 0 70px;
       }
 
-      .hero h1 {
-        font-size: clamp(44px, 13vw, 72px);
-      }
-
       .hero-description {
         font-size: 13px;
       }
@@ -1450,7 +1458,7 @@
             <div class="detail-row"><span>Main stack</span><span>Laravel · Vue · Inertia · TypeScript</span></div>
             <div class="detail-row"><span>Also</span><span>Graphic design · Video production</span></div>
             <div class="detail-row"><span>Duolingo</span><span><a href="https://www.duolingo.com/profile/sandrocagara"
-                  target="_blank" rel="noopener" class="red">@sandrocagara ↗</a></span></div>
+                  target="_blank" rel="noopener noreferrer" class="red">@sandrocagara ↗</a></span></div>
             <div class="detail-row"><span>Based in</span><span>Philippines</span></div>
           </div>
         </div>
@@ -1619,7 +1627,7 @@
               <span class="visual-text">README / WIDGET</span>
             </div>
             <a class="project-link" href="https://github.com/sndrjhlncgr/README-Spotify-Status/blob/master/README.md"
-              target="_blank" rel="noopener">VIEW PROJECT <span>↗</span></a>
+              target="_blank" rel="noopener noreferrer">VIEW PROJECT <span>↗</span></a>
           </article>
 
           <article class="project-card reveal">
@@ -1640,7 +1648,7 @@
               <span class="visual-text">PACKAGE / AUTH</span>
             </div>
             <a class="project-link" href="https://github.com/sndrjhlncgr/Laravel-Native-Multi-Authentication-5.6"
-              target="_blank" rel="noopener">VIEW PROJECT <span>↗</span></a>
+              target="_blank" rel="noopener noreferrer">VIEW PROJECT <span>↗</span></a>
           </article>
 
         </div>
@@ -1942,7 +1950,7 @@
         <div class="blog-panel" id="panel-medium" role="tabpanel" aria-labelledby="tab-medium">
           <div class="blog-grid reveal">
             <a class="blog-card" href="https://medium.com/@sandrojhulianocagara/laravel-13-attributes-463dbd003e2c"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-thumb"><img
                   src="https://miro.medium.com/v2/da:true/resize:fill:320:214/0*SbCQhkDaMyZMTw-g" alt="" loading="lazy"
                   onerror="this.remove()"></div>
@@ -1956,7 +1964,7 @@
             </a>
             <a class="blog-card"
               href="https://medium.com/@sandrojhulianocagara/laravel-13-the-attribute-guide-2f4228716725"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-thumb"><img
                   src="https://miro.medium.com/v2/da:true/resize:fill:320:214/0*e94D25ohhVk-B_HA" alt="" loading="lazy"
                   onerror="this.remove()"></div>
@@ -1969,7 +1977,7 @@
             </a>
             <a class="blog-card"
               href="https://medium.com/@sandrojhulianocagara/creating-a-universal-enum-cast-in-laravel-13-9b32422bae51"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-thumb"><img
                   src="https://miro.medium.com/v2/da:true/resize:fill:320:214/0*REa-o1eCCumIup49" alt="" loading="lazy"
                   onerror="this.remove()"></div>
@@ -1982,7 +1990,7 @@
             </a>
             <a class="blog-card"
               href="https://medium.com/@sandrojhulianocagara/laravel-12-deployment-a-ci-cd-blueprint-for-modern-developers-9de7ef20fbb3"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-thumb"><img
                   src="https://miro.medium.com/v2/resize:fill:320:214/1*3CguLHmwIEdkcAIwSdeRqg.jpeg" alt=""
                   loading="lazy" onerror="this.remove()"></div>
@@ -1995,7 +2003,7 @@
             </a>
             <a class="blog-card"
               href="https://medium.com/@sandrojhulianocagara/easy-guide-to-laravel-12-service-classes-17050999007f"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-thumb"><img
                   src="https://miro.medium.com/v2/resize:fill:320:214/1*nTEv3xpfm_LgnRT-w447hA.jpeg" alt=""
                   loading="lazy" onerror="this.remove()"></div>
@@ -2008,7 +2016,7 @@
             </a>
             <a class="blog-card"
               href="https://medium.com/@sandrojhulianocagara/laravel-package-for-multilingual-enums-55fa17c5985a"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-thumb"><img
                   src="https://miro.medium.com/v2/resize:fill:320:214/1*5ungCrrvxQQn-O6vSAnIEw.jpeg" alt=""
                   loading="lazy" onerror="this.remove()"></div>
@@ -2022,7 +2030,7 @@
           </div>
 
           <div class="blog-more reveal">
-            <a href="https://medium.com/@sandrojhulianocagara" target="_blank" rel="noopener"
+            <a href="https://medium.com/@sandrojhulianocagara" target="_blank" rel="noopener noreferrer"
               class="btn btn-secondary">View all on Medium ↗</a>
           </div>
         </div>
@@ -2031,7 +2039,7 @@
           <div class="blog-grid">
             <a class="blog-card no-thumb"
               href="https://dev.to/sandrocagara/angular-avoid-function-calls-in-templates-1mfa" target="_blank"
-              rel="noopener">
+              rel="noopener noreferrer">
               <div class="blog-body">
                 <time>JUN 25, 2022</time>
                 <h3>Angular - Avoid function calls in templates</h3>
@@ -2041,7 +2049,7 @@
               </div>
             </a>
             <a class="blog-card no-thumb" href="https://dev.to/sandrocagara/create-node-package-1cj3" target="_blank"
-              rel="noopener">
+              rel="noopener noreferrer">
               <div class="blog-body">
                 <time>JUN 5, 2022</time>
                 <h3>React - How To Create Node Package</h3>
@@ -2051,7 +2059,7 @@
               </div>
             </a>
             <a class="blog-card no-thumb" href="https://dev.to/sandrocagara/laravel-9-single-action-controllers-31lo"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-body">
                 <time>JUN 16, 2022</time>
                 <h3>Laravel 9 - Single Action Controllers</h3>
@@ -2061,7 +2069,7 @@
               </div>
             </a>
             <a class="blog-card no-thumb" href="https://dev.to/sandrocagara/laravel-quick-order-by-createdat-5176"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-body">
                 <time>JUN 5, 2022</time>
                 <h3>Laravel 9 - Quick Order by created_at</h3>
@@ -2071,7 +2079,7 @@
               </div>
             </a>
             <a class="blog-card no-thumb" href="https://dev.to/sandrocagara/laravel-shorten-create-or-update-2c01"
-              target="_blank" rel="noopener">
+              target="_blank" rel="noopener noreferrer">
               <div class="blog-body">
                 <time>JUN 5, 2022</time>
                 <h3>Laravel 9 - updateOrCreate</h3>
@@ -2082,7 +2090,7 @@
             </a>
             <a class="blog-card no-thumb"
               href="https://dev.to/sandrocagara/laravel-9-check-multiple-permissions-at-once-53g8" target="_blank"
-              rel="noopener">
+              rel="noopener noreferrer">
               <div class="blog-body">
                 <time>JUL 30, 2022</time>
                 <h3>Laravel 9 - Check Multiple Permissions at Once</h3>
@@ -2093,7 +2101,8 @@
             </a>
           </div>
           <div class="blog-more">
-            <a href="https://dev.to/sandrocagara" target="_blank" rel="noopener" class="btn btn-secondary">View all 28
+            <a href="https://dev.to/sandrocagara" target="_blank" rel="noopener noreferrer"
+              class="btn btn-secondary">View all 28
               posts on DEV ↗</a>
           </div>
         </div>
@@ -2112,11 +2121,12 @@
             <p>Open to freelance web and video projects, and to talking shop about software. Get in touch.</p>
 
             <div class="contact-actions">
-              <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener"
+              <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener noreferrer"
                 class="btn btn-secondary">LinkedIn ↗</a>
-              <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener" class="btn btn-secondary">GitHub
+              <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary">GitHub
                 ↗</a>
-              <a href="https://www.duolingo.com/profile/sandrocagara" target="_blank" rel="noopener"
+              <a href="https://www.duolingo.com/profile/sandrocagara" target="_blank" rel="noopener noreferrer"
                 class="btn btn-secondary">Duolingo ↗</a>
             </div>
           </div>
@@ -2155,13 +2165,14 @@
       <span class="mono">DESIGNED WITH CURIOSITY <span class="red">✳</span></span>
 
       <div class="footer-links">
-        <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.duolingo.com/profile/sandrocagara" target="_blank" rel="noopener">Duolingo</a>
-        <a href="https://medium.com/@sandrojhulianocagara" target="_blank" rel="noopener">Medium</a>
-        <a href="https://dev.to/sandrocagara" target="_blank" rel="noopener">DEV</a>
-        <a href="https://behance.net/sandrocagaraofficial" target="_blank" rel="noopener">Behance</a>
-        <a href="https://stackoverflow.com/users/13614769/sandro-jhuliano-cagara" target="_blank" rel="noopener">Stack
+        <a href="https://github.com/sndrjhlncgr" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/sandrocagara" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.duolingo.com/profile/sandrocagara" target="_blank" rel="noopener noreferrer">Duolingo</a>
+        <a href="https://medium.com/@sandrojhulianocagara" target="_blank" rel="noopener noreferrer">Medium</a>
+        <a href="https://dev.to/sandrocagara" target="_blank" rel="noopener noreferrer">DEV</a>
+        <a href="https://behance.net/sandrocagaraofficial" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://stackoverflow.com/users/13614769/sandro-jhuliano-cagara" target="_blank"
+          rel="noopener noreferrer">Stack
           Overflow</a>
       </div>
     </div>
@@ -2203,6 +2214,66 @@
       });
     });
 
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]'));
+    const trackedSections = navAnchors
+      .map(link => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    function setActiveNav(hash) {
+      navAnchors.forEach(link => {
+        const isMatch = link.getAttribute("href") === hash;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    // Highlight immediately when a nav link is clicked
+    navAnchors.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveNav(link.getAttribute("href"));
+      });
+    });
+
+    // Highlight if loaded or changed via URL hash (#about, #projects, etc.)
+    if (window.location.hash) {
+      setActiveNav(window.location.hash);
+    }
+    window.addEventListener("hashchange", () => {
+      setActiveNav(window.location.hash);
+    });
+
+    // Update active link automatically while scrolling
+    function updateNavOnScroll() {
+      const scrollPosition = window.scrollY + 140;
+
+      // Clear highlight when back at the top Hero section
+      if (trackedSections.length && scrollPosition < trackedSections[0].offsetTop) {
+        setActiveNav("");
+        return;
+      }
+
+      // Highlight Contact when scrolled to the bottom of the page
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveNav("#contact");
+        return;
+      }
+
+      let currentHash = "";
+      for (const section of trackedSections) {
+        if (scrollPosition >= section.offsetTop) {
+          currentHash = `#${section.id}`;
+        }
+      }
+      setActiveNav(currentHash);
+    }
+
+    window.addEventListener("scroll", updateNavOnScroll, { passive: true });
+    updateNavOnScroll();
+
     document.getElementById("inquiryForm")?.addEventListener("submit", (event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
@@ -2220,6 +2291,8 @@
 
       window.open(`https://mail.google.com/mail/?${mailParams.toString()}`, "_blank", "noopener,noreferrer");
     });
+
+
   </script>
 
 </body>
