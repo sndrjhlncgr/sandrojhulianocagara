@@ -7,10 +7,11 @@
   <title>Sandro Jhuliano Cagara | Full Stack Developer</title>
   <meta name="description"
     content="Sandro Jhuliano Cagara is a Senior System Analyst II and Full Stack Developer from the Philippines, interested in crafting beautiful and functional applications.">
-  
-    <meta property="og:type" content="website">
+
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Sandro Jhuliano Cagara — Full-Stack Developer &amp; UI/UX Designer">
-<meta property="og:description" content="Turning complex ideas into thoughtful UI/UX designs and maintainable software with Figma, Laravel, Vue, and React.">
+  <meta property="og:description"
+    content="Turning complex ideas into thoughtful UI/UX designs and maintainable software with Figma, Laravel, Vue, and React.">
   <meta property="og:url" content="https://sandrocagara.com">
   <meta property="og:image" content="https://sandrocagara.com/og-preview.png">
 
@@ -1571,7 +1572,7 @@
       }
     }
 
-   .hero-portrait {
+    .hero-portrait {
       position: relative;
       width: 100%;
       max-width: 440px;
@@ -1602,18 +1603,14 @@
       object-fit: cover;
       object-position: center 18%;
       display: block;
-      -webkit-mask-image: radial-gradient(
-        ellipse 78% 82% at 50% 46%,
-        #000 52%,
-        rgba(0, 0, 0, 0.45) 78%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 78% 82% at 50% 46%,
-        #000 52%,
-        rgba(0, 0, 0, 0.45) 78%,
-        transparent 100%
-      ); 
+      -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 46%,
+          #000 52%,
+          rgba(0, 0, 0, 0.45) 78%,
+          transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 82% at 50% 46%,
+          #000 52%,
+          rgba(0, 0, 0, 0.45) 78%,
+          transparent 100%);
     }
 
     .hero-portrait {
@@ -1639,13 +1636,14 @@
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95));
     }
 
-   .portrait-tag {
+    .portrait-tag {
       position: absolute;
       right: 14px;
       bottom: 18px;
       z-index: 2;
       transform-origin: bottom right;
-      transform: rotate(-90deg) translateX(100%); /* -90deg = vertical bottom-to-top; 90deg = top-to-bottom */
+      transform: rotate(-90deg) translateX(100%);
+      /* -90deg = vertical bottom-to-top; 90deg = top-to-bottom */
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.12em;
@@ -1657,6 +1655,7 @@
 
     /* CUSTOM CYBER-ARROW CURSOR (DESKTOP FINE POINTER ONLY) */
     @media (hover: hover) and (pointer: fine) {
+
       html.has-custom-cursor,
       html.has-custom-cursor * {
         cursor: none !important;
@@ -1679,8 +1678,7 @@
         height: 28px;
         transform-origin: 4px 3px;
         filter:
-          drop-shadow(0 0 6px rgba(255, 107, 120, 0.72))
-          drop-shadow(0 0 14px rgba(217, 58, 76, 0.35));
+          drop-shadow(0 0 6px rgba(255, 107, 120, 0.72)) drop-shadow(0 0 14px rgba(217, 58, 76, 0.35));
         transition:
           transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
           filter 0.2s ease,
@@ -1705,15 +1703,263 @@
 
       .cyber-arrow-main.is-hover {
         filter:
-          drop-shadow(0 0 9px rgba(255, 143, 138, 0.9))
-          drop-shadow(0 0 18px rgba(255, 107, 120, 0.55));
+          drop-shadow(0 0 9px rgba(255, 143, 138, 0.9)) drop-shadow(0 0 18px rgba(255, 107, 120, 0.55));
       }
     }
 
-    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    @media (hover: none),
+    (pointer: coarse),
+    (prefers-reduced-motion: reduce) {
+
       .cyber-arrow-trail,
       .cyber-arrow-main {
         display: none !important;
+      }
+    }
+
+    .testimonials-section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .testimonials-section .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .shuffle-quote-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 107, 120, 0.22);
+      background: rgba(21, 16, 17, 0.68);
+      backdrop-filter: blur(12px);
+      color: var(--red-2, #ff8f8a);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .shuffle-quote-btn:hover {
+      border-color: rgba(255, 107, 120, 0.48);
+      background: rgba(28, 21, 23, 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* Spotlight card with matching surface texture */
+    .testimonial-spotlight {
+      position: relative;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 107, 120, 0.08), transparent 48%),
+        rgba(21, 16, 17, 0.72);
+      border: 1px solid rgba(255, 107, 120, 0.22);
+      backdrop-filter: blur(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.22s ease;
+    }
+
+    .testimonial-spotlight:hover {
+      border-color: rgba(255, 107, 120, 0.36);
+    }
+
+    .testimonial-spotlight.is-switching {
+      opacity: 0.35;
+      transform: translateY(3px);
+    }
+
+    .testimonial-spotlight__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-badge,
+    .testimonial-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--red, #ff6b78);
+      text-transform: uppercase;
+    }
+
+    .testimonial-rating,
+    .testimonial-stars {
+      color: var(--red-2, #ff8f8a);
+      font-size: 12px;
+      letter-spacing: 2px;
+      opacity: 0.9;
+    }
+
+    .testimonial-spotlight__quote {
+      margin: 0 0 20px;
+      font-size: clamp(1rem, 1.65vw, 1.22rem);
+      line-height: 1.65;
+      color: #f7f1f2;
+      font-weight: 400;
+    }
+
+    .testimonial-spotlight__author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red-2, #ff8f8a);
+      background: rgba(255, 107, 120, 0.1);
+      border: 1px solid rgba(255, 107, 120, 0.25);
+    }
+
+    .author-name,
+    .testimonial-card__footer cite {
+      display: block;
+      font-style: normal;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f7f1f2;
+    }
+
+    .testimonial-card__text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #cfc2c5;
+    }
+
+    .author-role {
+      display: block;
+      color: #b5a5a8;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* 3-card grid matching .services-grid / .service-card */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .testimonial-card {
+      padding: 22px;
+      border-radius: 14px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 107, 120, 0.02)),
+        rgba(21, 16, 17, 0.68);
+      border: 1px solid rgba(255, 107, 120, 0.16);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(255, 107, 120, 0.38);
+      background-color: rgba(24, 18, 20, 0.82);
+      transform: translateY(-2px);
+    }
+
+    .testimonial-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .testimonial-card__text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #cfc2c5;
+    }
+
+    .testimonial-card__footer strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f7f1f2;
+    }
+
+    .testimonial-card__footer span {
+      display: block;
+      font-size: 12px;
+      color: #9e8d90;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .testimonials-section .testimonials-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .testimonials-header__copy {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .testimonials-header .section-eyebrow {
+      display: block;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.1em;
+      color: var(--red, #ff6b78);
+    }
+
+    .testimonials-header .section-title {
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .testimonials-header .shuffle-quote-btn {
+      flex-shrink: 0;
+      align-self: flex-end;
+    }
+
+    @media (max-width: 640px) {
+      .testimonials-section .testimonials-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .testimonials-header .shuffle-quote-btn {
+        align-self: flex-start;
       }
     }
   </style>
@@ -1722,8 +1968,8 @@
 <body>
   <div class="cyber-arrow-trail" id="cyberArrowTrail" aria-hidden="true">
     <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 3 L23 14.5 L13.5 16.5 L9.5 25 Z"
-        fill="rgba(255, 107, 120, 0.12)" stroke="rgba(255, 143, 138, 0.45)" stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M4 3 L23 14.5 L13.5 16.5 L9.5 25 Z" fill="rgba(255, 107, 120, 0.12)" stroke="rgba(255, 143, 138, 0.45)"
+        stroke-width="1.2" stroke-linejoin="round" />
     </svg>
   </div>
 
@@ -1738,12 +1984,13 @@
       </defs>
 
       <!-- Armored Cyber Arrow Body -->
-      <path d="M4 3 L23.5 14.5 L13.5 16.5 L9.5 25.5 Z"
-        fill="url(#cyberArrowArmor)" stroke="#ff6b78" stroke-width="1.45" stroke-linejoin="round" />
+      <path d="M4 3 L23.5 14.5 L13.5 16.5 L9.5 25.5 Z" fill="url(#cyberArrowArmor)" stroke="#ff6b78" stroke-width="1.45"
+        stroke-linejoin="round" />
 
       <!-- Visor / Circuit Trace Accent Matching the Bug -->
       <line x1="7.5" y1="7.5" x2="17" y2="13.5" stroke="#ff8f8a" stroke-width="1.15" stroke-linecap="round" />
-      <path d="M8.5 11.5 L11.5 15.5 L10 19.5" stroke="#ff6b78" stroke-width="1" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M8.5 11.5 L11.5 15.5 L10 19.5" stroke="#ff6b78" stroke-width="1" stroke-opacity="0.75"
+        stroke-linecap="round" stroke-linejoin="round" />
 
       <!-- Glowing Tip & Core Node -->
       <circle cx="4" cy="3" r="1.4" fill="#ff8f8a" />
@@ -1869,10 +2116,10 @@
           </h1>
 
           <p class="hero-description">
-  I turn complicated ideas into <strong>thoughtful UI/UX designs and software that ships, scales and stays
-    maintainable</strong>. 7+ years across product design, Laravel, Vue and React for hospitals,
-  clinics and brands.
-</p>
+            I turn complicated ideas into <strong>thoughtful UI/UX designs and software that ships, scales and stays
+              maintainable</strong>. 7+ years across product design, Laravel, Vue and React for hospitals,
+            clinics and brands.
+          </p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">Explore my work <span>↗</span></a>
@@ -1880,25 +2127,21 @@
               class="btn btn-secondary">Connect with me</a>
           </div>
         </div>
-       <div class="hero-portrait">
-  <img src="/portrait.jpg" alt="Sandro Jhuliano Cagara" loading="eager">
+        <div class="hero-portrait">
+          <img src="/portrait.jpg" alt="Sandro Jhuliano Cagara" loading="eager">
 
-  <svg class="portrait-tag-arc" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <path
-  id="portraitCornerPath"
-  d="M 386 460 L 386 34 Q 386 14 366 14 L 150 14"
-  fill="none"
-/>
-    </defs>
+          <svg class="portrait-tag-arc" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="portraitCornerPath" d="M 386 460 L 386 34 Q 386 14 366 14 L 150 14" fill="none" />
+            </defs>
 
-    <text class="portrait-tag-text">
-      <textPath href="#portraitCornerPath" startOffset="6%">
-        $ A FULL STACK DEVELOPER · BUILDING WHAT'S NEXT
-      </textPath>
-    </text>
-  </svg>
-</div>
+            <text class="portrait-tag-text">
+              <textPath href="#portraitCornerPath" startOffset="6%">
+                $ A FULL STACK DEVELOPER · BUILDING WHAT'S NEXT
+              </textPath>
+            </text>
+          </svg>
+        </div>
         <!-- <div class="hero-art">
           <div class="orbit orbit-one">
             <span class="orbit-dot dot-one"></span>
@@ -2025,7 +2268,8 @@
                 <span>Role-based access control</span>
               </div>
               <div class="project-tags">
-               <span>UI/UX Design</span> <span>Laravel</span><span>Vue</span><span>Inertia</span><span>TypeScript</span><span>Tailwind</span><span>SQL
+                <span>UI/UX Design</span>
+                <span>Laravel</span><span>Vue</span><span>Inertia</span><span>TypeScript</span><span>Tailwind</span><span>SQL
                   Server</span><span>Docker</span>
               </div>
             </div>
@@ -2068,8 +2312,10 @@
                 <span>Multi-stack full-service builds</span>
                 <span>Containerized environments</span>
               </div>
-              <div class="project-tags"><span>UI/UX Design</span> <span>Laravel</span><span>Vue</span><span>React</span><span>SQL
-                  Server</span><span>Docker</span></div>
+              <div class="project-tags"><span>UI/UX Design</span>
+                <span>Laravel</span><span>Vue</span><span>React</span><span>SQL
+                  Server</span><span>Docker</span>
+              </div>
             </div>
             <div class="project-visual" style="--c1:#c9184a;--c2:#ff758f">
               <div class="visual-grid"></div>
@@ -2089,7 +2335,8 @@
                 <span>Secure REST API + OAuth 2.0</span>
                 <span>Real-time clinic updates</span>
               </div>
-              <div class="project-tags"><span>UI/UX Design</span> <span>React Native</span><span>Laravel API</span><span>OAuth
+              <div class="project-tags"><span>UI/UX Design</span> <span>React Native</span><span>Laravel
+                  API</span><span>OAuth
                   2.0</span><span>MySQL</span></div>
             </div>
             <div class="project-visual" style="--c1:#7b2cbf;--c2:#c77dff">
@@ -2332,43 +2579,126 @@
         </div>
 
         <div class="services-grid reveal">
-  <div class="service-card">
-    <span class="service-scope">FIXED SCOPE / MVP</span>
-    <h3>Custom Web Applications</h3>
-    <p>Laravel, Vue, and Next.js systems, from first sketch to launch.</p>
-  </div>
-  <div class="service-card">
-    <span class="service-scope">IOS &amp; ANDROID</span>
-    <h3>Mobile App Development</h3>
-    <p>React Native apps backed by secure Laravel APIs, auth, and push updates.</p>
-  </div>
-  <div class="service-card">
-    <span class="service-scope">UI / UX DESIGN</span>
-    <h3>UI/UX &amp; Product Design</h3>
-    <p>Wireframes, interactive Figma prototypes, and responsive, pixel-accurate interfaces.</p>
-  </div>
-  <div class="service-card">
-    <span class="service-scope">SYSTEMS &amp; INTEGRATIONS</span>
-    <h3>API &amp; Backend Development</h3>
-    <p>REST APIs, auth, queues, and database design.</p>
-  </div>
-  <div class="service-card">
-    <span class="service-scope">AUDIT &amp; REFACTOR</span>
-    <h3>Legacy Modernization</h3>
-    <p>Refactoring, upgrades, and performance tuning.</p>
-  </div>
-  <div class="service-card">
-    <span class="service-scope">INFRASTRUCTURE</span>
-    <h3>Deployment &amp; DevOps</h3>
-    <p>Dockerized setups, CI/CD, and server configuration.</p>
-  </div>
-  <div class="service-card">
-    <span class="service-scope">BRAND &amp; MEDIA</span>
-    <h3>Video &amp; Motion Production</h3>
-    <p>Ads, captions, and animation for your brand.</p>
-  </div>
-</div>
+          <div class="service-card">
+            <span class="service-scope">FIXED SCOPE / MVP</span>
+            <h3>Custom Web Applications</h3>
+            <p>Laravel, Vue, and Next.js systems, from first sketch to launch.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-scope">IOS &amp; ANDROID</span>
+            <h3>Mobile App Development</h3>
+            <p>React Native apps backed by secure Laravel APIs, auth, and push updates.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-scope">UI / UX DESIGN</span>
+            <h3>UI/UX &amp; Product Design</h3>
+            <p>Wireframes, interactive Figma prototypes, and responsive, pixel-accurate interfaces.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-scope">SYSTEMS &amp; INTEGRATIONS</span>
+            <h3>API &amp; Backend Development</h3>
+            <p>REST APIs, auth, queues, and database design.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-scope">AUDIT &amp; REFACTOR</span>
+            <h3>Legacy Modernization</h3>
+            <p>Refactoring, upgrades, and performance tuning.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-scope">INFRASTRUCTURE</span>
+            <h3>Deployment &amp; DevOps</h3>
+            <p>Dockerized setups, CI/CD, and server configuration.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-scope">BRAND &amp; MEDIA</span>
+            <h3>Video &amp; Motion Production</h3>
+            <p>Ads, captions, and animation for your brand.</p>
+          </div>
+        </div>
 
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonialsTitle">
+      <div class="container">
+        <div class="section-header testimonials-header reveal">
+          <div class="testimonials-header__copy">
+            <span class="section-eyebrow">$ CLIENT_FEEDBACK // VERIFIED_LOGS</span>
+            <h2 class="section-title" id="testimonialsTitle">What Clients &amp; Teams Say</h2>
+          </div>
+          <button type="button" class="shuffle-quote-btn" id="shuffleQuoteBtn">
+            <span aria-hidden="true">↻</span>
+            <span>Randomize Review</span>
+          </button>
+        </div>
+
+        <!-- Spotlight Random Quote Card -->
+        <div class="testimonial-spotlight reveal" id="testimonialSpotlight" data-index="0">
+          <div class="testimonial-spotlight__meta">
+            <span class="testimonial-badge" id="spotBadge">HEALTHCARE SYSTEM · LARAVEL + VUE</span>
+            <span class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★</span>
+          </div>
+          <blockquote class="testimonial-spotlight__quote" id="spotQuote" aria-live="polite">
+            “Sandro took a messy, paper-heavy clinical workflow and turned it into a fast, intuitive system our staff
+            actually enjoys using every shift.”
+          </blockquote>
+          <div class="testimonial-spotlight__author" aria-live="polite">
+            <div class="author-avatar" id="spotAvatar" aria-hidden="true">RM</div>
+            <div>
+              <cite class="author-name" id="spotName">Dr. Rafael Mendoza</cite>
+              <span class="author-role" id="spotRole">Clinical Operations Lead · Metro Manila</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static 3-Card Grid -->
+        <div class="testimonials-grid reveal">
+          <article class="testimonial-card">
+            <div class="testimonial-card__top">
+              <span class="testimonial-tag">FULL-STACK + UI/UX</span>
+              <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+            <blockquote class="testimonial-card__text">
+              “Rarely do you find a developer who can design a clean interface in Figma and then build the entire
+              Laravel and Vue architecture without cutting corners.”
+            </blockquote>
+            <footer class="testimonial-card__footer">
+              <cite>Camille Reyes</cite>
+              <span>Product Founder · SaaS Platform</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-card__top">
+              <span class="testimonial-tag">LEGACY REFACTOR</span>
+              <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+            <blockquote class="testimonial-card__text">
+              “Our legacy portal was sluggish and hard to maintain. Sandro refactored the database queries, cleaned up
+              the UI, and cut page load times by more than half.”
+            </blockquote>
+            <footer class="testimonial-card__footer">
+              <cite>Marcus Tan</cite>
+              <span>Operations Director · Retail &amp; Logistics</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="testimonial-card__top">
+              <span class="testimonial-tag">UI/UX &amp; BRAND DESIGN</span>
+              <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            </div>
+            <blockquote class="testimonial-card__text">
+              “Fast communication, sharp eye for detail, and zero guesswork. Every milestone shipped on schedule and
+              looked better than the initial mockups.”
+            </blockquote>
+            <footer class="testimonial-card__footer">
+              <cite>Hannah Lim</cite>
+              <span>Creative Lead · Digital Studio</span>
+            </footer>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -2956,6 +3286,77 @@
       }
 
       requestAnimationFrame(renderCursor);
+    })();
+
+    (() => {
+      const clientReviews = [
+        {
+          badge: "HEALTHCARE SYSTEM · LARAVEL + VUE",
+          quote: "“Sandro took a messy, paper-heavy clinical workflow and turned it into a fast, intuitive system our staff actually enjoys using every shift.”",
+          initials: "RM",
+          name: "Dr. Rafael Mendoza",
+          role: "Clinical Operations Lead · Metro Manila"
+        },
+        {
+          badge: "UI/UX + FULL-STACK MVP",
+          quote: "“From initial wireframes to production deployment, Sandro bridged design and engineering seamlessly. Our users needed almost zero training.”",
+          initials: "AV",
+          name: "Andrea Villanueva",
+          role: "Co-Founder · HealthTech Startup"
+        },
+        {
+          badge: "MOBILE & API ARCHITECTURE",
+          quote: "“Clean API structure, rock-solid authentication, and a responsive mobile experience that launched ahead of our deadline.”",
+          initials: "JC",
+          name: "Jerome Castillo",
+          role: "Engineering Manager · FinTech"
+        },
+        {
+          badge: "SYSTEM MODERNIZATION",
+          quote: "“He untangled years of legacy code without breaking daily operations, then delivered a modern dashboard our team loves.”",
+          initials: "KS",
+          name: "Katrina Soriano",
+          role: "IT Systems Supervisor · Clinic Network"
+        }
+      ];
+
+      const spotlight = document.getElementById("testimonialSpotlight");
+      const badgeEl = document.getElementById("spotBadge");
+      const quoteEl = document.getElementById("spotQuote");
+      const avatarEl = document.getElementById("spotAvatar");
+      const nameEl = document.getElementById("spotName");
+      const roleEl = document.getElementById("spotRole");
+      const shuffleBtn = document.getElementById("shuffleQuoteBtn");
+
+      let currentIndex = Math.floor(Math.random() * clientReviews.length);
+
+      function renderReview(index) {
+        const item = clientReviews[index];
+        if (!item || !spotlight) return;
+
+        spotlight.classList.add("is-switching");
+        setTimeout(() => {
+          badgeEl.textContent = item.badge;
+          quoteEl.textContent = item.quote;
+          avatarEl.textContent = item.initials;
+          nameEl.textContent = item.name;
+          roleEl.textContent = item.role;
+          spotlight.classList.remove("is-switching");
+        }, 160);
+      }
+
+      renderReview(currentIndex);
+
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener("click", () => {
+          let nextIndex = Math.floor(Math.random() * clientReviews.length);
+          if (nextIndex === currentIndex && clientReviews.length > 1) {
+            nextIndex = (currentIndex + 1) % clientReviews.length;
+          }
+          currentIndex = nextIndex;
+          renderReview(currentIndex);
+        });
+      }
     })();
   </script>
 
