@@ -341,6 +341,146 @@
   }
 
   // ==========================================================================
+  // 03D. DYNAMIC YOUTUBE SHORTS RSS SYNC
+  // ==========================================================================
+  function initYouTubeSync() {
+    const shortsPanel = document.getElementById("panel-shorts");
+    const shortsGrid = shortsPanel?.querySelector(".blog-grid");
+    if (!shortsGrid) return;
+
+    const fallbackMarkup = shortsGrid.innerHTML;
+    const channelId = "UCi3mbICnce7yIU1NGhgoSPw";
+    const youtubeFeedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+    const apiEndpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(youtubeFeedUrl)}`;
+
+    function formatPublishDate(rawDate) {
+      const parsedDate = new Date(rawDate);
+      if (Number.isNaN(parsedDate.getTime())) return "SHORTS";
+      return parsedDate
+        .toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        })
+        .toUpperCase();
+    }
+
+    function extractVideoId(link) {
+      if (!link) return "";
+      const shortsMatch = link.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+      if (shortsMatch) return shortsMatch[1];
+      const watchMatch = link.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+      return watchMatch ? watchMatch[1] : "";
+    }
+
+    function extractHashtags(title) {
+      const matches = (title || "").match(/#[a-zA-Z0-9_]+/g);
+      return matches ? matches.slice(0, 3) : ["#shorts", "#livemusic"];
+    }
+
+    function cleanTitle(rawTitle) {
+      const stripped = (rawTitle || "").replace(/#[a-zA-Z0-9_]+/g, "").replace(/\s+/g, " ").trim();
+      return stripped || rawTitle || "YouTube Short";
+    }
+
+    function buildShortsCard(videoItem) {
+      const videoId = extractVideoId(videoItem.link);
+      const targetUrl = videoId ? `https://www.youtube.com/shorts/${videoId}` : videoItem.link;
+
+      const cardLink = document.createElement("a");
+      cardLink.className = "blog-card";
+      cardLink.href = targetUrl;
+      cardLink.target = "_blank";
+      cardLink.rel = "noopener noreferrer";
+
+      const thumbUrl =
+        videoItem.thumbnail ||
+        (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "");
+
+      if (thumbUrl) {
+        const thumbDiv = document.createElement("div");
+        thumbDiv.className = "blog-thumb";
+
+        const thumbImg = document.createElement("img");
+        thumbImg.src = thumbUrl;
+        thumbImg.alt = cleanTitle(videoItem.title);
+        thumbImg.loading = "lazy";
+        thumbImg.addEventListener("error", () => thumbImg.remove(), { once: true });
+
+        thumbDiv.appendChild(thumbImg);
+        cardLink.appendChild(thumbDiv);
+      }
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "blog-body";
+
+      const timeEl = document.createElement("time");
+      timeEl.textContent = formatPublishDate(videoItem.pubDate);
+
+      const titleEl = document.createElement("h3");
+      titleEl.textContent = cleanTitle(videoItem.title);
+
+      bodyDiv.append(timeEl, titleEl);
+
+      const tags = extractHashtags(videoItem.title);
+      if (tags.length) {
+        const tagsDiv = document.createElement("div");
+        tagsDiv.className = "blog-tags";
+        tags.forEach((tag) => {
+          const tagSpan = document.createElement("span");
+          tagSpan.textContent = tag.toLowerCase();
+          tagsDiv.appendChild(tagSpan);
+        });
+        bodyDiv.appendChild(tagsDiv);
+      }
+
+      const metaDiv = document.createElement("div");
+      metaDiv.className = "blog-meta";
+
+      const handleSpan = document.createElement("span");
+      handleSpan.textContent = "@MUSICTASTEOFFICIAL";
+
+      const typeSpan = document.createElement("span");
+      typeSpan.textContent = "YOUTUBE SHORTS";
+
+      metaDiv.append(handleSpan, typeSpan);
+
+      const readEl = document.createElement("span");
+      readEl.className = "read";
+      readEl.textContent = "WATCH ON YOUTUBE ↗";
+
+      bodyDiv.append(metaDiv, readEl);
+      cardLink.appendChild(bodyDiv);
+
+      return cardLink;
+    }
+
+    async function syncYouTubeShorts() {
+      try {
+        const response = await fetch(apiEndpoint);
+        if (!response.ok) return;
+
+        const payload = await response.json();
+        if (payload.status !== "ok" || !Array.isArray(payload.items) || payload.items.length === 0) {
+          return;
+        }
+
+        const latestShorts = payload.items.slice(0, 6);
+        const fragment = document.createDocumentFragment();
+        latestShorts.forEach((videoItem) => {
+          fragment.appendChild(buildShortsCard(videoItem));
+        });
+
+        shortsGrid.replaceChildren(fragment);
+      } catch {
+        shortsGrid.innerHTML = fallbackMarkup;
+      }
+    }
+
+    syncYouTubeShorts();
+  }
+
+  // ==========================================================================
   // 04. TESTIMONIALS SPOTLIGHT & RANDOMIZER
   // ==========================================================================
   function initTestimonials() {
@@ -686,6 +826,7 @@
     initBlogTabs();
     initMediumSync();
     initDevToSync();
+    initYouTubeSync();
     initTestimonials();
     initContactForm();
     initCyberBug();
