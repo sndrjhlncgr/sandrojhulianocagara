@@ -570,9 +570,9 @@
         role: "IT Systems Supervisor · Clinic Network"
       },
       {
-        badge: "UI/UX DESIGN SYSTEM · FIGMA + FRONTEND",
+        badge: "GRAPHIC & UI/UX DESIGN SYSTEM · FIGMA + FRONTEND",
         quote:
-          "“Every component felt intentional and consistent across screens. Our devs had clear states, spacing, and interactions to build from day one.”",
+          "“Every graphic element and component felt intentional and consistent across screens. Our devs had clear states, spacing, and interactions to build from day one.",
         initials: "DL",
         name: "Denise Lim",
         role: "Product Lead · SaaS Workspace"
@@ -594,9 +594,9 @@
         role: "Technical Lead · Enterprise Portal"
       },
       {
-        badge: "BRAND SITE & UI POLISH",
+        badge: "GRAPHIC DESIGN, BRAND SITE & UI POLISH",
         quote:
-          "“Sharp visual hierarchy, smooth transitions, and zero bloat. Visitors immediately get what we offer and how to reach us.”",
+          "“Sharp graphic design, visual hierarchy, smooth transitions, and zero bloat. Visitors immediately get what we offer and how to reach us.”",
         initials: "CF",
         name: "Clarissa Flores",
         role: "Founder · Creative & Media Studio"
@@ -722,7 +722,7 @@
       const formData = new FormData(event.currentTarget);
       const senderName = String(formData.get("name") || "").trim();
       const senderEmail = String(formData.get("email") || "").trim();
-      const projectScope = String(formData.get("scope") || "General Inquiry").trim();
+      const projectScope = String(formData.get("scope") || "Graphic Design & Development Inquiry").trim();
       const projectDetails = String(formData.get("message") || "").trim();
 
       const mailParams = new URLSearchParams({
