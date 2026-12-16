@@ -136,13 +136,24 @@
     const mediumFeedUrl = "https://medium.com/feed/@sandrojhulianocagara";
     const apiEndpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(mediumFeedUrl)}`;
 
+    function isTrackingOrPixel(url) {
+      return !url || /medium\.com\/_\/stat/i.test(url);
+    }
+
     function extractThumbnail(htmlContent, itemThumbnail) {
-      if (itemThumbnail && /^https?:\/\//i.test(itemThumbnail)) {
+      if (itemThumbnail && /^https?:\/\//i.test(itemThumbnail) && !isTrackingOrPixel(itemThumbnail)) {
         return itemThumbnail;
       }
       if (!htmlContent) return "";
-      const match = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/i);
-      return match ? match[1] : "";
+      const imgRegex = /<img[^>]+src=["']([^"']+)["']/gi;
+      let match;
+      while ((match = imgRegex.exec(htmlContent)) !== null) {
+        const candidate = match[1];
+        if (/^https?:\/\//i.test(candidate) && !isTrackingOrPixel(candidate)) {
+          return candidate;
+        }
+      }
+      return "";
     }
 
     function createExcerpt(htmlContent, maxLength = 135) {
