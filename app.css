@@ -252,6 +252,7 @@ section {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   100% {
     transform: translate3d(36px, 28px, 0) scale(1.08);
   }
@@ -268,8 +269,7 @@ section {
   pointer-events: none;
   will-change: transform;
   filter:
-    drop-shadow(0 0 6px rgba(255, 107, 120, 0.7))
-    drop-shadow(0 0 16px rgba(217, 58, 76, 0.35));
+    drop-shadow(0 0 6px rgba(255, 107, 120, 0.7)) drop-shadow(0 0 16px rgba(217, 58, 76, 0.35));
   opacity: 0.92;
   transition: opacity 0.3s ease;
 }
@@ -311,39 +311,86 @@ section {
 }
 
 @keyframes bugLegA {
-  0% { transform: rotate(-11deg); }
-  100% { transform: rotate(11deg); }
+  0% {
+    transform: rotate(-11deg);
+  }
+
+  100% {
+    transform: rotate(11deg);
+  }
 }
 
 @keyframes bugLegB {
-  0% { transform: rotate(11deg); }
-  100% { transform: rotate(-11deg); }
+  0% {
+    transform: rotate(11deg);
+  }
+
+  100% {
+    transform: rotate(-11deg);
+  }
 }
 
 @keyframes antennaTwitchL {
-  0%, 78%, 100% { transform: rotate(0deg); }
-  86% { transform: rotate(-18deg); }
-  93% { transform: rotate(9deg); }
+
+  0%,
+  78%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  86% {
+    transform: rotate(-18deg);
+  }
+
+  93% {
+    transform: rotate(9deg);
+  }
 }
 
 @keyframes antennaTwitchR {
-  0%, 72%, 100% { transform: rotate(0deg); }
-  82% { transform: rotate(18deg); }
-  90% { transform: rotate(-7deg); }
+
+  0%,
+  72%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  82% {
+    transform: rotate(18deg);
+  }
+
+  90% {
+    transform: rotate(-7deg);
+  }
 }
 
 @keyframes corePulse {
-  0% { opacity: 0.65; transform: scale(0.88); }
-  100% { opacity: 1; transform: scale(1.2); }
+  0% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 @keyframes thrusterFlicker {
-  0% { opacity: 0.35; transform: scaleY(0.8); }
-  100% { opacity: 0.95; transform: scaleY(1.25); }
+  0% {
+    opacity: 0.35;
+    transform: scaleY(0.8);
+  }
+
+  100% {
+    opacity: 0.95;
+    transform: scaleY(1.25);
+  }
 }
 
 /* CUSTOM CYBER-ARROW CURSOR (DESKTOP FINE POINTER ONLY) */
 @media (hover: hover) and (pointer: fine) {
+
   html.has-custom-cursor,
   html.has-custom-cursor * {
     cursor: none !important;
@@ -366,8 +413,7 @@ section {
     height: 28px;
     transform-origin: 4px 3px;
     filter:
-      drop-shadow(0 0 6px rgba(255, 107, 120, 0.72))
-      drop-shadow(0 0 14px rgba(217, 58, 76, 0.35));
+      drop-shadow(0 0 6px rgba(255, 107, 120, 0.72)) drop-shadow(0 0 14px rgba(217, 58, 76, 0.35));
     transition:
       transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
       filter 0.2s ease,
@@ -392,8 +438,7 @@ section {
 
   .cyber-arrow-main.is-hover {
     filter:
-      drop-shadow(0 0 9px rgba(255, 143, 138, 0.9))
-      drop-shadow(0 0 18px rgba(255, 107, 120, 0.55));
+      drop-shadow(0 0 9px rgba(255, 143, 138, 0.9)) drop-shadow(0 0 18px rgba(255, 107, 120, 0.55));
   }
 }
 
@@ -521,8 +566,15 @@ section {
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .hero h1 {
@@ -578,18 +630,14 @@ section {
   object-fit: cover;
   object-position: center 18%;
   display: block;
-  -webkit-mask-image: radial-gradient(
-    ellipse 78% 82% at 50% 46%,
-    #000 52%,
-    rgba(0, 0, 0, 0.45) 78%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 78% 82% at 50% 46%,
-    #000 52%,
-    rgba(0, 0, 0, 0.45) 78%,
-    transparent 100%
-  );
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 46%,
+      #000 52%,
+      rgba(0, 0, 0, 0.45) 78%,
+      transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 46%,
+      #000 52%,
+      rgba(0, 0, 0, 0.45) 78%,
+      transparent 100%);
 }
 
 .portrait-tag-arc {
@@ -643,7 +691,11 @@ section {
   animation: rotate 35s linear infinite;
 }
 
-.orbit-one { width: 100%; height: 100%; }
+.orbit-one {
+  width: 100%;
+  height: 100%;
+}
+
 .orbit-two {
   width: 76%;
   height: 76%;
@@ -651,6 +703,7 @@ section {
   animation-direction: reverse;
   animation-duration: 45s;
 }
+
 .orbit-three {
   width: 52%;
   height: 52%;
@@ -658,7 +711,9 @@ section {
 }
 
 @keyframes rotate {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .orbit-dot {
@@ -670,9 +725,24 @@ section {
   box-shadow: 0 0 18px var(--red);
 }
 
-.dot-one { top: 14%; left: 24%; }
-.dot-two { bottom: 18%; right: 12%; width: 5px; height: 5px; }
-.dot-three { top: 50%; right: -3%; width: 6px; height: 6px; }
+.dot-one {
+  top: 14%;
+  left: 24%;
+}
+
+.dot-two {
+  bottom: 18%;
+  right: 12%;
+  width: 5px;
+  height: 5px;
+}
+
+.dot-three {
+  top: 50%;
+  right: -3%;
+  width: 6px;
+  height: 6px;
+}
 
 .art-core {
   width: 42%;
@@ -706,8 +776,15 @@ section {
   letter-spacing: 0.08em;
 }
 
-.label-top { top: 8%; left: 10%; }
-.label-bottom { bottom: 8%; right: 5%; }
+.label-top {
+  top: 8%;
+  left: 10%;
+}
+
+.label-bottom {
+  bottom: 8%;
+  right: 5%;
+}
 
 /* ==========================================================================
    08. TECH MARQUEE TICKER
@@ -743,7 +820,9 @@ section {
 }
 
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* ==========================================================================
@@ -761,7 +840,7 @@ section {
   line-height: 2;
 }
 
-.about-copy p + p {
+.about-copy p+p {
   margin-top: 18px;
 }
 
@@ -1368,7 +1447,7 @@ section {
   position: relative;
 }
 
-.timeline-item li + li {
+.timeline-item li+li {
   margin-top: 6px;
 }
 
@@ -1811,6 +1890,7 @@ section {
 @media (hover: none),
 (pointer: coarse),
 (prefers-reduced-motion: reduce) {
+
   .cyber-arrow-trail,
   .cyber-arrow-main {
     display: none !important;
@@ -1818,6 +1898,7 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -1827,6 +1908,115 @@ section {
   }
 
   .cyber-bug {
+    display: none;
+  }
+}
+
+
+
+/* ==========================================================================
+   19. HERO SOCIAL LINKS
+   ========================================================================== */
+
+.hero-dock {
+  display: inline-flex;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.hero-description {
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  margin-top: 0;
+}
+
+.hero-dock-label {
+  font-family: "DM Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: rgba(246, 239, 240, 0.45);
+  user-select: none;
+}
+
+.hero-dock-items {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 13px;
+  background: rgba(21, 16, 17, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.hero-dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: rgba(246, 239, 240, 0.74);
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.2s ease,
+              background-color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.hero-dock-item svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Floating Tooltip on Hover/Focus */
+.hero-dock-item::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #1c1315;
+  border: 1px solid rgba(255, 107, 120, 0.4);
+  color: #f6eff0;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.hero-dock-item:hover,
+.hero-dock-item:focus-visible {
+  transform: translateY(-2px);
+  color: #ff6b78;
+  background: rgba(255, 107, 120, 0.12);
+  border-color: rgba(255, 107, 120, 0.35);
+  outline: none;
+}
+
+.hero-dock-item:hover::after,
+.hero-dock-item:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 520px) {
+  .hero-dock-label {
     display: none;
   }
 }
