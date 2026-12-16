@@ -125,6 +125,222 @@
   }
 
   // ==========================================================================
+  // 03B. DYNAMIC MEDIUM RSS SYNC
+  // ==========================================================================
+  function initMediumSync() {
+    const mediumPanel = document.getElementById("panel-medium");
+    const mediumGrid = mediumPanel?.querySelector(".blog-grid");
+    if (!mediumGrid) return;
+
+    const fallbackMarkup = mediumGrid.innerHTML;
+    const mediumFeedUrl = "https://medium.com/feed/@sandrojhulianocagara";
+    const apiEndpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(mediumFeedUrl)}`;
+
+    function extractThumbnail(htmlContent, itemThumbnail) {
+      if (itemThumbnail && /^https?:\/\//i.test(itemThumbnail)) {
+        return itemThumbnail;
+      }
+      if (!htmlContent) return "";
+      const match = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/i);
+      return match ? match[1] : "";
+    }
+
+    function createExcerpt(htmlContent, maxLength = 135) {
+      const tempContainer = document.createElement("div");
+      tempContainer.innerHTML = htmlContent || "";
+      const plainText = (tempContainer.textContent || "").replace(/\s+/g, " ").trim();
+      if (plainText.length <= maxLength) return plainText;
+      return `${plainText.slice(0, maxLength).trim()}…`;
+    }
+
+    function formatPublishDate(rawDate) {
+      const parsedDate = new Date(rawDate);
+      if (Number.isNaN(parsedDate.getTime())) return "MEDIUM";
+      return parsedDate
+        .toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        })
+        .toUpperCase();
+    }
+
+    function buildBlogCard(postItem) {
+      const cardLink = document.createElement("a");
+      cardLink.className = "blog-card reveal visible";
+      cardLink.href = postItem.link;
+      cardLink.target = "_blank";
+      cardLink.rel = "noopener noreferrer";
+
+      const thumbUrl = extractThumbnail(postItem.description || postItem.content, postItem.thumbnail);
+      if (thumbUrl) {
+        const thumbDiv = document.createElement("div");
+        thumbDiv.className = "blog-thumb";
+
+        const thumbImg = document.createElement("img");
+        thumbImg.src = thumbUrl;
+        thumbImg.alt = postItem.title || "Medium article cover";
+        thumbImg.loading = "lazy";
+        thumbImg.addEventListener("error", () => thumbImg.remove(), { once: true });
+
+        thumbDiv.appendChild(thumbImg);
+        cardLink.appendChild(thumbDiv);
+      }
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "blog-body";
+
+      const timeEl = document.createElement("time");
+      timeEl.textContent = formatPublishDate(postItem.pubDate);
+
+      const titleEl = document.createElement("h3");
+      titleEl.textContent = postItem.title || "Untitled Post";
+
+      const excerptEl = document.createElement("p");
+      excerptEl.textContent = createExcerpt(postItem.description || postItem.content);
+
+      const readEl = document.createElement("span");
+      readEl.className = "read";
+      readEl.textContent = "READ ON MEDIUM ↗";
+
+      bodyDiv.append(timeEl, titleEl, excerptEl, readEl);
+      cardLink.appendChild(bodyDiv);
+
+      return cardLink;
+    }
+
+    async function syncMediumPosts() {
+      try {
+        const response = await fetch(apiEndpoint);
+        if (!response.ok) return;
+
+        const payload = await response.json();
+        if (payload.status !== "ok" || !Array.isArray(payload.items) || payload.items.length === 0) {
+          return;
+        }
+
+        const latestPosts = payload.items.slice(0, 6);
+        const fragment = document.createDocumentFragment();
+        latestPosts.forEach((postItem) => {
+          fragment.appendChild(buildBlogCard(postItem));
+        });
+
+        mediumGrid.replaceChildren(fragment);
+      } catch {
+        mediumGrid.innerHTML = fallbackMarkup;
+      }
+    }
+
+    syncMediumPosts();
+  }
+
+  // ==========================================================================
+  // 03C. DYNAMIC DEV.TO API SYNC
+  // ==========================================================================
+  function initDevToSync() {
+    const devPanel = document.getElementById("panel-dev");
+    const devGrid = devPanel?.querySelector(".blog-grid");
+    const devMoreLink = devPanel?.querySelector(".blog-more a");
+    if (!devGrid) return;
+
+    const fallbackMarkup = devGrid.innerHTML;
+    const username = "sandrocagara";
+    const articlesEndpoint = `https://dev.to/api/articles?username=${encodeURIComponent(username)}&per_page=100`;
+
+    function formatPublishDate(rawDate) {
+      const parsedDate = new Date(rawDate);
+      if (Number.isNaN(parsedDate.getTime())) return "DEV.TO";
+      return parsedDate
+        .toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        })
+        .toUpperCase();
+    }
+
+    function buildDevCard(article) {
+      const cardLink = document.createElement("a");
+      cardLink.className = "blog-card no-thumb";
+      cardLink.href = article.url;
+      cardLink.target = "_blank";
+      cardLink.rel = "noopener noreferrer";
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "blog-body";
+
+      const timeEl = document.createElement("time");
+      timeEl.textContent = formatPublishDate(article.published_timestamp || article.published_at);
+
+      const titleEl = document.createElement("h3");
+      titleEl.textContent = article.title || "Untitled Post";
+
+      bodyDiv.append(timeEl, titleEl);
+
+      const tagList = Array.isArray(article.tag_list) ? article.tag_list : [];
+      if (tagList.length) {
+        const tagsDiv = document.createElement("div");
+        tagsDiv.className = "blog-tags";
+        tagList.slice(0, 4).forEach((tag) => {
+          const tagSpan = document.createElement("span");
+          tagSpan.textContent = `#${tag}`;
+          tagsDiv.appendChild(tagSpan);
+        });
+        bodyDiv.appendChild(tagsDiv);
+      }
+
+      const metaDiv = document.createElement("div");
+      metaDiv.className = "blog-meta";
+
+      const reactions = Number(article.public_reactions_count || 0);
+      const readingTime = Number(article.reading_time_minutes || 1);
+
+      const reactionsSpan = document.createElement("span");
+      reactionsSpan.textContent = `${reactions} ${reactions === 1 ? "REACTION" : "REACTIONS"}`;
+
+      const readTimeSpan = document.createElement("span");
+      readTimeSpan.textContent = `${readingTime} MIN READ`;
+
+      metaDiv.append(reactionsSpan, readTimeSpan);
+
+      const readEl = document.createElement("span");
+      readEl.className = "read";
+      readEl.textContent = "READ ON DEV ↗";
+
+      bodyDiv.append(metaDiv, readEl);
+      cardLink.appendChild(bodyDiv);
+
+      return cardLink;
+    }
+
+    async function syncDevToPosts() {
+      try {
+        const response = await fetch(articlesEndpoint);
+        if (!response.ok) return;
+
+        const articles = await response.json();
+        if (!Array.isArray(articles) || articles.length === 0) return;
+
+        const latestArticles = articles.slice(0, 9);
+        const fragment = document.createDocumentFragment();
+        latestArticles.forEach((article) => {
+          fragment.appendChild(buildDevCard(article));
+        });
+
+        devGrid.replaceChildren(fragment);
+
+        if (devMoreLink) {
+          devMoreLink.textContent = `View all ${articles.length} posts on DEV ↗`;
+        }
+      } catch {
+        devGrid.innerHTML = fallbackMarkup;
+      }
+    }
+
+    syncDevToPosts();
+  }
+
+  // ==========================================================================
   // 04. TESTIMONIALS SPOTLIGHT & RANDOMIZER
   // ==========================================================================
   function initTestimonials() {
@@ -468,6 +684,8 @@
     initNavigation();
     initScrollReveal();
     initBlogTabs();
+    initMediumSync();
+    initDevToSync();
     initTestimonials();
     initContactForm();
     initCyberBug();
