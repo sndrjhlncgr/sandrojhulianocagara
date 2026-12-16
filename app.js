@@ -181,6 +181,7 @@
         thumbImg.src = thumbUrl;
         thumbImg.alt = postItem.title || "Medium article cover";
         thumbImg.loading = "lazy";
+        thumbImg.referrerPolicy = "no-referrer";
         thumbImg.addEventListener("error", () => thumbImg.remove(), { once: true });
 
         thumbDiv.appendChild(thumbImg);
@@ -259,12 +260,41 @@
         .toUpperCase();
     }
 
+    function extractArticleImage(article) {
+      if (article.cover_image && /^https?:\/\//i.test(article.cover_image)) {
+        return article.cover_image;
+      }
+      if (article.social_image && /^https?:\/\//i.test(article.social_image)) {
+        return article.social_image;
+      }
+      const htmlSource = article.body_html || "";
+      const imgMatch = htmlSource.match(/<img[^>]+src=["']([^"']+)["']/i);
+      return imgMatch ? imgMatch[1] : "";
+    }
+
     function buildDevCard(article) {
+      const thumbUrl = extractArticleImage(article);
+
       const cardLink = document.createElement("a");
-      cardLink.className = "blog-card no-thumb";
+      cardLink.className = thumbUrl ? "blog-card reveal visible" : "blog-card no-thumb reveal visible";
       cardLink.href = article.url;
       cardLink.target = "_blank";
       cardLink.rel = "noopener noreferrer";
+
+      if (thumbUrl) {
+        const thumbDiv = document.createElement("div");
+        thumbDiv.className = "blog-thumb";
+
+        const thumbImg = document.createElement("img");
+        thumbImg.src = thumbUrl;
+        thumbImg.alt = article.title || "DEV article cover";
+        thumbImg.loading = "lazy";
+        thumbImg.referrerPolicy = "no-referrer";
+        thumbImg.addEventListener("error", () => thumbImg.remove(), { once: true });
+
+        thumbDiv.appendChild(thumbImg);
+        cardLink.appendChild(thumbDiv);
+      }
 
       const bodyDiv = document.createElement("div");
       bodyDiv.className = "blog-body";
@@ -388,24 +418,35 @@
       const targetUrl = videoId ? `https://www.youtube.com/shorts/${videoId}` : videoItem.link;
 
       const cardLink = document.createElement("a");
-      cardLink.className = "blog-card";
+      cardLink.className = "blog-card reveal visible";
       cardLink.href = targetUrl;
       cardLink.target = "_blank";
       cardLink.rel = "noopener noreferrer";
 
-      const thumbUrl =
-        videoItem.thumbnail ||
-        (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "");
+      const thumbCandidates = [
+        videoItem.thumbnail,
+        videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "",
+        videoId ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg` : ""
+      ].filter((url, index, arr) => url && arr.indexOf(url) === index);
 
-      if (thumbUrl) {
+      if (thumbCandidates.length) {
         const thumbDiv = document.createElement("div");
         thumbDiv.className = "blog-thumb";
 
         const thumbImg = document.createElement("img");
-        thumbImg.src = thumbUrl;
+        let attempt = 0;
+        thumbImg.src = thumbCandidates[0];
         thumbImg.alt = cleanTitle(videoItem.title);
         thumbImg.loading = "lazy";
-        thumbImg.addEventListener("error", () => thumbImg.remove(), { once: true });
+        thumbImg.referrerPolicy = "no-referrer";
+        thumbImg.addEventListener("error", () => {
+          attempt += 1;
+          if (attempt < thumbCandidates.length) {
+            thumbImg.src = thumbCandidates[attempt];
+          } else {
+            thumbImg.remove();
+          }
+        });
 
         thumbDiv.appendChild(thumbImg);
         cardLink.appendChild(thumbDiv);
