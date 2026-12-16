@@ -564,6 +564,38 @@
         initials: "VS",
         name: "Valerie Santos",
         role: "Infrastructure Coordinator · Digital Operations"
+      },
+      {
+        badge: "CLEAN ARCHITECTURE · LARAVEL + VUE",
+        quote:
+          "“His codebase reads like documentation—clear naming, modular composables, and zero clever hacks. Jumping into a feature branch never feels like guesswork.”",
+        initials: "CR",
+        name: "Christian Reyes",
+        role: "Full-Stack Developer · Platform Team"
+      },
+      {
+        badge: "CODE REVIEWS & ENGINEERING STANDARDS",
+        quote:
+          "“Sandro’s pull request reviews catch edge cases and N+1 bottlenecks early while explaining the why behind every suggestion. Our whole team writes cleaner code now.”",
+        initials: "MB",
+        name: "Michelle Bautista",
+        role: "Backend Developer · Enterprise Systems"
+      },
+      {
+        badge: "TECHNICAL LEADERSHIP · ONBOARDING",
+        quote:
+          "“From day one, his architecture walkthroughs and reusable patterns got new developers shipping production features in their first week instead of struggling with setup.”",
+        initials: "AL",
+        name: "Adrian Lopez",
+        role: "Software Developer · Clinical Informatics"
+      },
+      {
+        badge: "SYSTEM DESIGN & MENTORSHIP",
+        quote:
+          "“He turns vague requirements into crisp technical specs with clear domain boundaries, keeping our sprint velocity high and our pull requests easy to review.”",
+        initials: "NG",
+        name: "Nicole Garcia",
+        role: "Frontend Engineer · Digital Health"
       }
     ];
 

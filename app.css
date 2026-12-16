@@ -1867,7 +1867,67 @@ section {
   }
 
   .skill-box {
-    padding: 16px;
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(225, 45, 57, 0.06), transparent 55%),
+      var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .skill-box h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+
+  .skill-box h3::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(225, 45, 57, 0.55);
+    box-shadow: 0 0 8px rgba(225, 45, 57, 0.5);
+    flex-shrink: 0;
+  }
+
+  .skill-box p {
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.75;
+    margin: 0 0 18px;
+  }
+
+  .skill-box> :last-child {
+    margin-bottom: 0;
+  }
+
+  .skill-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .skill-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    line-height: 1.2;
   }
 
   .contact-box {
